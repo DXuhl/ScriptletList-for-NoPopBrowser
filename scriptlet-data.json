@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-06-27",
+  "source": "Derived/mirrored from uBlock Origin (gorhill/uBlock) YouTube handling. Hand-seeded for now; to be kept in sync by a scheduled mirror job.",
+  "sites": {
+    "youtube": {
+      "hosts": ["youtube.com", "youtube-nocookie.com"],
+      "prunePaths": [
+        "adPlacements",
+        "adSlots",
+        "playerAds",
+        "adBreakHeartbeatParams",
+        "playerLegacyDesktopWatchAdsRenderer",
+        "playerResponse.adPlacements",
+        "playerResponse.adSlots",
+        "playerResponse.playerAds"
+      ]
+    }
+  }
+}
