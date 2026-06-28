@@ -46,9 +46,13 @@ The YouTube property list tracks uBlock Origin:
   plus the YouTube rules in the uBlock filter lists (the `json-prune` arguments).
 - Brave mirrors the same scriptlets: https://github.com/brave/adblock-resources
 
-A scheduled job (recommended: a **GitHub Action** in this repo) should watch
-upstream, extract the current YouTube prune paths, and commit them here. Until that
-exists, update `prunePaths` + `updated` by hand when YouTube ads reappear.
+A **GitHub Action** (`.github/workflows/mirror-ublock.yml` + `scripts/extract_youtube_prune.py`)
+runs daily: it pulls uBlock's YouTube `json-prune` paths, unions them with a known-good
+baseline, and commits `scriptlet-data.json` if changed. You can also trigger it manually
+from the Actions tab, or hand-edit `prunePaths` + `updated` anytime.
+
+Requires repo setting: Settings → Actions → General → Workflow permissions →
+**Read and write permissions** (so the Action can commit).
 
 ## Scope
 

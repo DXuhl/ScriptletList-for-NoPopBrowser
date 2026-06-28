@@ -1,0 +1,38 @@
+name: Mirror uBlock YouTube prune
+
+# Keeps scriptlet-data.json's YouTube prunePaths in sync with uBlock Origin, so
+# NoPopBrowser tracks YouTube ad changes with no app release. Runs daily and can
+# be triggered manually from the Actions tab.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"      # daily, 06:00 UTC
+  workflow_dispatch: {}        # manual "Run workflow" button
+
+permissions:
+  contents: write              # allow the job to commit the updated file
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Update prune paths from uBlock
+        run: python scripts/extract_youtube_prune.py
+
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain scriptlet-data.json)" ]; then
+            git config user.name "ad-list-mirror[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add scriptlet-data.json
+            git commit -m "Mirror: update YouTube prune paths from uBlock"
+            git push
+          else
+            echo "no changes to commit"
+          fi
